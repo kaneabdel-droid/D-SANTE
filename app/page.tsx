@@ -218,6 +218,34 @@ export default async function HomePage() {
               {t.reassurance_3}
             </span>
           </div>
+
+          {/* Accès Rapide Espace Patient & RDV Spécialistes */}
+          <div className="pt-4 max-w-xl mx-auto">
+            <Link
+              href="/espace-patient"
+              className="group p-4 rounded-2xl bg-surface border border-primary/20 hover:border-primary shadow-xs hover:shadow-md transition-all flex items-center justify-between gap-4 text-left"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
+                  <Stethoscope className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold text-foreground group-hover:text-primary transition-colors">
+                      Espace Patient & Prise de Rendez-vous
+                    </span>
+                    <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600">
+                      En Ligne
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-foreground-muted">
+                    Consultez la disponibilité de nos spécialistes et réservez votre créneau médical sans attente.
+                  </p>
+                </div>
+              </div>
+              <ArrowRight className="w-4 h-4 text-primary shrink-0 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
         </div>
       </section>
 

@@ -271,3 +271,59 @@ export async function supprimerConsultation(consultationId: string) {
     return { error: err.message || 'Erreur lors de la suppression de la consultation' }
   }
 }
+
+export async function getRendezVousClinique() {
+  const supabase = await createClient()
+  const tenant = await getTenantContext()
+
+  try {
+    let query = supabase
+      .from('rendez_vous')
+      .select('*, patients(nom, prenom, ipp, telephone)')
+      .order('date_rdv', { ascending: true })
+      .order('creneau_horaire', { ascending: true })
+
+    if (tenant?.structureId) {
+      query = query.or(`structure_id.eq.${tenant.structureId},structure_id.is.null`)
+    }
+
+    const { data, error } = await query
+
+    if (error) {
+      console.warn('Note lecture rendez_vous clinique:', error.message)
+      return { rendezVous: [] }
+    }
+
+    return { rendezVous: data || [] }
+  } catch (err: any) {
+    return { rendezVous: [], error: err.message }
+  }
+}
+
+export async function changerStatutRendezVous(
+  rdvId: string,
+  statut: 'en_attente' | 'confirme' | 'honore' | 'annule'
+) {
+  const supabase = await createClient()
+  const tenant = await getTenantContext()
+
+  try {
+    let query = supabase
+      .from('rendez_vous')
+      .update({ statut, updated_at: new Date().toISOString() })
+      .eq('id', rdvId)
+
+    if (tenant?.structureId) {
+      query = query.or(`structure_id.eq.${tenant.structureId},structure_id.is.null`)
+    }
+
+    const { error } = await query
+    if (error) return { error: error.message }
+
+    revalidatePath('/consultations')
+    revalidatePath('/espace-patient')
+    return { success: true }
+  } catch (err: any) {
+    return { error: err.message || 'Erreur lors de la mise à jour du rendez-vous' }
+  }
+}
