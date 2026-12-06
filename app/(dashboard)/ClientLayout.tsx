@@ -11,7 +11,7 @@ import {
   HeartPulse, LayoutDashboard, Users, Activity, Stethoscope,
   BedDouble, Syringe, Pill, Receipt, BookOpen, Wrench,
   UserCog, CreditCard, Settings, Menu, X, Bell, ChevronDown,
-  LogOut, ShieldAlert, Sparkles, Building2, Network, Smartphone, ArrowRight
+  LogOut, ShieldAlert, Sparkles, Building2, Network, Smartphone, ArrowRight, ChartColumn
 } from 'lucide-react'
 
 type NavItem = {
@@ -66,6 +66,7 @@ export default function ClientLayout({
         '/soins',
         '/facturation',
         '/comptabilite',
+        '/statistiques',
       ]
       warmAppOfflineCache(routesToWarm, 'demba-offline-dsante-v4')
     }
@@ -89,6 +90,7 @@ export default function ClientLayout({
     { key: 'nav.encaissements_directs', name: 'Encaissements Directs (0%)', href: '/facturation/encaissements-directs', icon: Smartphone },
     { key: 'nav.interop', name: 'Liaison Pharma & IPM', href: '/interop', icon: Network, badgeKey: 'badges.network', fallbackBadge: 'Réseau' },
     { key: 'nav.comptabilite', name: 'Comptabilité SYSCOHADA', href: '/comptabilite', icon: BookOpen },
+    { key: 'nav.statistiques', name: 'Statistiques (SNIS)', href: '/statistiques', icon: ChartColumn, badgeKey: 'badges.official', fallbackBadge: 'SNIS' },
     { key: 'nav.materiel', name: 'Matériel Biomédical', href: '/materiel', icon: Wrench },
     { key: 'nav.personnel', name: 'Personnel & Gardes', href: '/personnel', icon: UserCog },
     { key: 'nav.abonnement', name: 'Abonnement', href: '/abonnement', icon: CreditCard },

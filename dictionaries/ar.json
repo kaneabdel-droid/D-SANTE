@@ -16,6 +16,7 @@
     "encaissements_directs": "التحصيل المباشر (0%)",
     "interop": "الربط الصيدلي والتأميني",
     "comptabilite": "المحاسبة الطبية SYSCOHADA",
+    "statistiques": "الإحصائيات الرسمية",
     "materiel": "المعدات الطبية الحيوية",
     "personnel": "الطاقم الطبي والمناوبات",
     "abonnement": "باقة الاشتراك"
@@ -23,6 +24,7 @@
   "badges": {
     "urgent": "عاجل",
     "network": "شبكة",
+    "official": "SNIS",
     "in_service": "على رأس العمل"
   },
   "common": {

@@ -16,6 +16,7 @@
     "encaissements_directs": "Encaissements Directs (0%)",
     "interop": "Liaison Pharma & IPM",
     "comptabilite": "Comptabilité SYSCOHADA",
+    "statistiques": "Statistiques (SNIS)",
     "materiel": "Matériel Biomédical",
     "personnel": "Personnel & Gardes",
     "abonnement": "Abonnement"
@@ -23,6 +24,7 @@
   "badges": {
     "urgent": "Urgent",
     "network": "Réseau",
+    "official": "SNIS",
     "in_service": "En service"
   },
   "common": {

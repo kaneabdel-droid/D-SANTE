@@ -16,6 +16,9 @@ const PUBLIC_PREFIXES = [
   "/guide",
   "/tarifs",
   "/checkout",
+  "/checkout-local",
+  "/downloads",
+  "/local-app",
   "/espace-patient",
 ];
 

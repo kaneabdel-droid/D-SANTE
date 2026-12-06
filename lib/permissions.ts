@@ -13,6 +13,7 @@ export type ModuleName =
   | 'comptabilite'
   | 'materiel'
   | 'personnel'
+  | 'statistiques'
   | 'parametres'
 
 export type ActionType = 'read' | 'create' | 'update' | 'delete'
@@ -39,6 +40,7 @@ export const ROLE_DEFAULT_PERMISSIONS: Record<string, PermissionMap> = {
     comptabilite: { read: true, create: true, update: true, delete: true },
     materiel: { read: true, create: true, update: true, delete: true },
     personnel: { read: true, create: true, update: true, delete: true },
+    statistiques: { read: true, create: true, update: true, delete: true },
     parametres: { read: true, create: true, update: true, delete: true },
   },
   directeur: {
@@ -56,6 +58,7 @@ export const ROLE_DEFAULT_PERMISSIONS: Record<string, PermissionMap> = {
     comptabilite: { read: true, create: true, update: true, delete: false },
     materiel: { read: true, create: true, update: true, delete: false },
     personnel: { read: true, create: true, update: true, delete: true },
+    statistiques: { read: true, create: true, update: true, delete: false },
     parametres: { read: true, create: true, update: true, delete: true },
   },
   medecin: {
@@ -73,6 +76,7 @@ export const ROLE_DEFAULT_PERMISSIONS: Record<string, PermissionMap> = {
     comptabilite: { read: false, create: false, update: false, delete: false },
     materiel: { read: true, create: false, update: false, delete: false },
     personnel: { read: true, create: false, update: false, delete: false },
+    statistiques: { read: true, create: true, update: true, delete: false },
     parametres: { read: false, create: false, update: false, delete: false },
   },
   infirmier: {
@@ -90,6 +94,7 @@ export const ROLE_DEFAULT_PERMISSIONS: Record<string, PermissionMap> = {
     comptabilite: { read: false, create: false, update: false, delete: false },
     materiel: { read: true, create: false, update: false, delete: false },
     personnel: { read: true, create: false, update: false, delete: false },
+    statistiques: { read: true, create: true, update: true, delete: false },
     parametres: { read: false, create: false, update: false, delete: false },
   },
   sage_femme: {
@@ -107,6 +112,7 @@ export const ROLE_DEFAULT_PERMISSIONS: Record<string, PermissionMap> = {
     comptabilite: { read: false, create: false, update: false, delete: false },
     materiel: { read: true, create: false, update: false, delete: false },
     personnel: { read: true, create: false, update: false, delete: false },
+    statistiques: { read: true, create: true, update: true, delete: false },
     parametres: { read: false, create: false, update: false, delete: false },
   },
   pharmacien: {
@@ -124,6 +130,7 @@ export const ROLE_DEFAULT_PERMISSIONS: Record<string, PermissionMap> = {
     comptabilite: { read: false, create: false, update: false, delete: false },
     materiel: { read: true, create: false, update: false, delete: false },
     personnel: { read: false, create: false, update: false, delete: false },
+    statistiques: { read: true, create: false, update: false, delete: false },
     parametres: { read: false, create: false, update: false, delete: false },
   },
   caissier: {
@@ -141,6 +148,7 @@ export const ROLE_DEFAULT_PERMISSIONS: Record<string, PermissionMap> = {
     comptabilite: { read: true, create: false, update: false, delete: false },
     materiel: { read: false, create: false, update: false, delete: false },
     personnel: { read: false, create: false, update: false, delete: false },
+    statistiques: { read: true, create: false, update: false, delete: false },
     parametres: { read: false, create: false, update: false, delete: false },
   },
   receptionniste: {
@@ -158,6 +166,7 @@ export const ROLE_DEFAULT_PERMISSIONS: Record<string, PermissionMap> = {
     comptabilite: { read: false, create: false, update: false, delete: false },
     materiel: { read: false, create: false, update: false, delete: false },
     personnel: { read: false, create: false, update: false, delete: false },
+    statistiques: { read: false, create: false, update: false, delete: false },
     parametres: { read: false, create: false, update: false, delete: false },
   },
 }

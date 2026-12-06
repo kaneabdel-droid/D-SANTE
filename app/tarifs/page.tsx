@@ -12,7 +12,11 @@ import {
   ArrowRight,
   Activity,
   HeartPulse,
-  UserPlus
+  UserPlus,
+  HardDrive,
+  Download,
+  Apple,
+  Smartphone
 } from 'lucide-react'
 import { useTranslation } from '@/lib/i18n'
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
@@ -177,8 +181,8 @@ export default function TarifsDSantePage() {
               <div
                 key={plan.id}
                 className={`relative flex flex-col justify-between rounded-3xl p-8 border transition-all ${plan.popular
-                    ? 'bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 border-emerald-500 shadow-2xl shadow-emerald-500/10 ring-1 ring-emerald-500/50'
-                    : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
+                  ? 'bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 border-emerald-500 shadow-2xl shadow-emerald-500/10 ring-1 ring-emerald-500/50'
+                  : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
                   }`}
               >
                 {plan.popular && (
@@ -255,8 +259,8 @@ export default function TarifsDSantePage() {
                   <Link
                     href={`/signup?plan=${plan.id}&cycle=${billingCycle}`}
                     className={`w-full py-3.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all ${plan.popular
-                        ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/25'
-                        : 'bg-slate-800 hover:bg-slate-700 text-white'
+                      ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/25'
+                      : 'bg-slate-800 hover:bg-slate-700 text-white'
                       }`}
                   >
                     <span>{plan.name}</span>
@@ -275,6 +279,58 @@ export default function TarifsDSantePage() {
               </div>
             )
           })}
+        </div>
+
+        {/* Option Local — 100 % Hors-ligne */}
+        <div id="local" className="my-16 rounded-3xl border border-emerald-500/30 bg-slate-900/60 p-8 sm:p-10 space-y-8">
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold uppercase text-emerald-400">
+              <HardDrive className="w-3.5 h-3.5" /> Option Local · 100 % Hors-ligne
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">D-SANTÉ Local — Installez sur PC, Mac &amp; Mobile</h2>
+            <p className="text-sm text-slate-400">
+              Assurez la continuité des soins même sans Internet : dossiers patients, consultations, pharmacie interne, IPM &amp; caisse en local avec essai gratuit 7 jours inclus.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3 pt-2">
+              <a href="/downloads/D-SANTE-Local-Setup.exe" download className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white shadow hover:bg-emerald-500">
+                <Download className="w-4 h-4" /> Installer sur Windows (.exe)
+              </a>
+              <a href="/downloads/D-SANTE-Local-Installer-Mac.command" download className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-950 px-5 py-2.5 text-xs font-bold text-slate-100 hover:border-emerald-500">
+                <Apple className="w-4 h-4" /> Installer sur Mac (.command)
+              </a>
+              <a href="/local-app/index.html" className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-5 py-2.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20">
+                <Smartphone className="w-4 h-4" /> Ouvrir / Installer sur Mobile
+              </a>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              { id: 'poste', name: 'Poste de Santé Local', sub: 'Praticiens & lits d’observation', unlimited: '350 000 F', tranche: '2 × 175 000 F', annual: '90 000 F/an', monthly: '7 500 F/mois' },
+              { id: 'clinique', name: 'Clinique Local', sub: 'Consultations, Hospitalisation & IPM', unlimited: '675 000 F', tranche: '2 × 337 500 F', annual: '150 000 F/an', monthly: '12 500 F/mois', popular: true },
+              { id: 'hopital', name: 'Hôpital Local', sub: 'Multi-pavillons, Services & SYSCOHADA', unlimited: '700 000 F', tranche: '2 × 350 000 F', annual: '180 000 F/an', monthly: '15 000 F/mois' },
+            ].map((p) => (
+              <div key={p.id} className={`rounded-2xl border p-6 flex flex-col justify-between space-y-5 ${p.popular ? 'border-emerald-500 bg-slate-950/90' : 'border-slate-800 bg-slate-950/60'}`}>
+                <div className="space-y-3">
+                  <h3 className="text-lg font-bold text-white">{p.name}</h3>
+                  <p className="text-xs text-slate-400">{p.sub}</p>
+                  <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/20 p-3.5 space-y-1">
+                    <p className="text-[11px] uppercase font-bold text-emerald-400">Licence illimitée (à vie)</p>
+                    <p className="text-2xl font-black text-white">{p.unlimited}</p>
+                    <p className="text-xs text-slate-400">ou {p.tranche}</p>
+                  </div>
+                  <div className="text-xs space-y-1.5 pt-1 text-slate-300">
+                    <p className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" /> Abonnement annuel : <strong className="text-white">{p.annual}</strong></p>
+                    <p className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" /> Option mensuelle : <strong className="text-white">{p.monthly}</strong></p>
+                    <p className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" /> Essai gratuit 7 jours inclus</p>
+                  </div>
+                </div>
+                <Link href={`/checkout-local?plan=${p.id}`} className="w-full text-center rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-emerald-500">
+                  Commander {p.name}
+                </Link>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Reassurance */}

@@ -20,6 +20,10 @@ import {
   Building2,
   FileText,
   Pill,
+  HardDrive,
+  Download,
+  Apple,
+  Smartphone,
 } from 'lucide-react'
 
 export default function DecouvrirDSantePage() {
@@ -655,6 +659,30 @@ export default function DecouvrirDSantePage() {
                 </Link>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Version Locale 100 % Hors-ligne */}
+      <section className="border-t border-slate-800 bg-emerald-950/20 py-14 px-4 sm:px-6">
+        <div className="max-w-4xl mx-auto text-center space-y-5">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold uppercase text-emerald-400">
+            <HardDrive className="w-3.5 h-3.5" /> D-SANTÉ Local · Sans Internet requis
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">Installez D-SANTÉ Local en 1 clic</h2>
+          <p className="text-sm text-slate-400 max-w-2xl mx-auto">
+            Essai gratuit de 7 jours inclus à l&apos;installation. Fonctionne sur Windows, macOS, Android &amp; iOS avec synchronisation chiffrée et reçus PDF.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <a href="/downloads/D-SANTE-Local-Setup.exe" download className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow hover:bg-emerald-500">
+              <Download className="w-4 h-4" /> Windows (.exe)
+            </a>
+            <a href="/downloads/D-SANTE-Local-Installer-Mac.command" download className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-bold text-white hover:border-emerald-500">
+              <Apple className="w-4 h-4" /> macOS (.command)
+            </a>
+            <a href="/local-app/index.html" className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-slate-900 px-5 py-3 text-sm font-bold text-emerald-300 hover:bg-emerald-500/10">
+              <Smartphone className="w-4 h-4" /> Mobile (Android / iOS)
+            </a>
           </div>
         </div>
       </section>

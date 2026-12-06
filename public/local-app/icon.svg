@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#059669"/>
+  <rect x="44" y="44" width="424" height="424" rx="72" fill="#065f46" stroke="#34d399" stroke-width="10"/>
+  <path d="M110 245 H175 L205 160 L255 320 L295 210 L325 245 H402" fill="none" stroke="#ffffff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="256" y="410" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" fill="#a7f3d0">LOCAL</text>
+</svg>

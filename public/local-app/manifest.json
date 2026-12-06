@@ -1,0 +1,18 @@
+{
+  "name": "D-SANTÉ Local — Gestion Clinique & Hospitalière",
+  "short_name": "D-SANTÉ Local",
+  "description": "Version installable autonome de D-SANTÉ — Patients, Consultations, Ordonnances PDF, Pharmacie clinique, IPM/Assurances & Trésorerie.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#090f0c",
+  "theme_color": "#059669",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -16,6 +16,7 @@
     "encaissements_directs": "Direct Payments (0%)",
     "interop": "Pharma & HMO Network",
     "comptabilite": "SYSCOHADA Accounting",
+    "statistiques": "Official Statistics (HMIS)",
     "materiel": "Biomedical Equipment",
     "personnel": "Staff & Duty Shifts",
     "abonnement": "Subscription"
@@ -23,6 +24,7 @@
   "badges": {
     "urgent": "Urgent",
     "network": "Network",
+    "official": "HMIS",
     "in_service": "On duty"
   },
   "common": {
