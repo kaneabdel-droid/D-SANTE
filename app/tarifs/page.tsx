@@ -298,6 +298,9 @@ export default function TarifsDSantePage() {
               <a href="/downloads/D-SANTE-Local-Installer-Mac.command" download className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-950 px-5 py-2.5 text-xs font-bold text-slate-100 hover:border-emerald-500">
                 <Apple className="w-4 h-4" /> Installer sur Mac (.command)
               </a>
+                <a href="/downloads/D-SANTE-Local-Installer-Linux.sh" download className="inline-flex items-center gap-2 rounded-xl border border-surface-border bg-background px-4 py-2.5 text-sm font-bold text-foreground hover:border-primary">
+                  Linux (.sh)
+                </a>
               <a href="/local-app/index.html" className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-5 py-2.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20">
                 <Smartphone className="w-4 h-4" /> Ouvrir / Installer sur Mobile
               </a>
