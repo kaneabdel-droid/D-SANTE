@@ -1,3 +1,5 @@
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { createLocalSupabaseServerClient } from '@/lib/local-engine/query-engine'
 // Polyfill global WebSocket si absent dans l'environnement Node.js (évite le crash @supabase/realtime-js)
 if (typeof globalThis !== 'undefined' && typeof (globalThis as any).WebSocket === 'undefined') {
   (globalThis as any).WebSocket = class MockWebSocket {}
@@ -6,7 +8,10 @@ if (typeof globalThis !== 'undefined' && typeof (globalThis as any).WebSocket ==
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 
-export async function createClient() {
+export async function createClient(): Promise<SupabaseClient<any, 'public', any>> {
+  if (process.env.DEMBA_LOCAL_MODE === '1') {
+    return createLocalSupabaseServerClient() as unknown as SupabaseClient<any, 'public', any>
+  }
   const cookieStore = await cookies()
 
   return createServerClient(
